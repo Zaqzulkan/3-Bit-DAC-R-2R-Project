@@ -1,26 +1,11 @@
 # 3-bit R-2R DAC
 
-Three pins, seven resistors and one sine wave. A sine wave with only eight possible levels, so squint a little.
+A DAC made from resistors, driven by three pins (PK1, PK2, PK3) of a TM4C1294XL. It outputs a 100 Hz sine wave.
 
-This lab for the TM4C1294XL makes an analog signal out of digital pins. I wanted to know how a DAC works, and buying one would have been far too easy.
+The wave is an array of 16 values. SysTick fires 1600 times per second and writes the next value to the port, and 1600 / 16 = 100 Hz. With 3 bits there are only 8 levels, so on a scope it looks more like stairs than a sine.
 
-## How it works
+**Parts:** TM4C1294XL, 5x 30k resistors, 2x 15k resistors, 3.5mm audio jack.
 
-- `SineWave[16]` holds one full wave in 16 steps.
-- SysTick fires 1,600 times per second (16 MHz / 10,000).
-- Every interrupt writes the next step to PK1, PK2 and PK3.
-- The R-2R ladder adds the bits up to a voltage, with each bit worth twice the one below it.
+Open `3bit.uvprojx` in Keil uVision to build it. The code is in `MainCode.c`, everything is direct register access.
 
-16 steps at 1,600 Hz give a wave of 100 Hz.
-
-## Parts
-
-- TM4C1294XL LaunchPad
-- 5 resistors of 30k and 2 of 15k
-- A 3.5 mm audio jack, or an oscilloscope if you are fancy
-
-## Build it
-
-Open `3bit.uvprojx` in Keil uVision, build and flash. Everything I wrote is in `MainCode.c`, with register addresses straight from the datasheet.
-
-It grew up and became a piano: [Piano-DAC-3Bit](https://github.com/Zaqzulkan/Piano-DAC-3Bit).
+I used this later to make a [3-note piano](https://github.com/Zaqzulkan/Piano-DAC-3Bit).
